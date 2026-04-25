@@ -1,0 +1,16 @@
+# 更新日志
+
+- 2025/9/12: 初始版本创建
+
+# 注意事项
+
+1. 确保系统已安装 Java 17 或更高版本。
+2. 构建前请确认 Gradle 配置正确。
+3. 如需修改代码，请遵循项目规范。
+
+# 主程序入口与运行说明
+
+- 源码入口：推荐从 `CCL/src/main/java/org/jackhuang/hmcl/Launcher.java` 的 `main(String[] args)` 运行。
+- 引导逻辑：`HMCLBoot/src/main/java/org/jackhuang/hmcl/Main.java` 会检查 Java 版本并委托给 `EntryPoint.main`（该类在打包的 shadow jar 中被覆盖）。
+- 当前状态：未在工作区发现 Gradle Wrapper 或构建脚本（build.gradle/settings.gradle）。如需打包运行，请先补充构建配置或使用 IDE 直接运行 `Launcher.main`。
+- 运行要求：确保 Java 17+，JavaFX 运行环境可用。
