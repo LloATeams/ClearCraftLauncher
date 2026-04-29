@@ -1,0 +1,63 @@
+[versions]
+# Java 版本
+java = "17"
+jvmTarget = "17"
+
+# 测试框架
+junit = "5.10.0"
+junitLauncher = "1.10.0"
+
+# 日志
+slf4j = "2.0.9"
+logback = "1.4.11"
+
+# JSON 处理
+gson = "2.10.1"
+jackson = "2.16.0"
+
+# HTTP 客户端
+okhttp = "4.12.0"
+
+# 通用工具库
+commonsLang3 = "3.14.0"
+commonsIo = "2.15.1"
+
+# 网络下载
+jsoup = "1.17.2"
+
+# 加密
+bouncycastle = "1.77"
+
+# 游戏相关
+asm = "9.6"
+
+[libraries]
+# 测试
+junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junit" }
+
+# 日志
+slf4j-api = { group = "org.slf4j", name = "slf4j-api", version.ref = "slf4j" }
+logback-classic = { group = "ch.qos.logback", name = "logback-classic", version.ref = "logback" }
+
+# JSON
+gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
+jackson-databind = { group = "com.fasterxml.jackson.core", name = "jackson-databind", version.ref = "jackson" }
+
+# HTTP
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+
+# 通用
+commons-lang3 = { group = "org.apache.commons", name = "commons-lang3", version.ref = "commonsLang3" }
+commons-io = { group = "commons-io", name = "commons-io", version.ref = "commonsIo" }
+
+# 网络
+jsoup = { group = "org.jsoup", name = "jsoup", version.ref = "jsoup" }
+
+# 加密
+bouncycastle = { group = "org.bouncycastle", name = "bcprov-jdk18on", version.ref = "bouncycastle" }
+
+# ASM
+asm = { group = "org.ow2.asm", name = "asm", version.ref = "asm" }
+
+[plugins]
+versions = "0.50.0"

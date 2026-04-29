@@ -1,0 +1,34 @@
+// Gradle 全局优化配置
+// 放置在 ~/.gradle/init.d/ 目录
+
+allprojects {
+    // 全局仓库配置
+    buildscript {
+        repositories {
+            mavenCentral()
+            gradlePluginPortal()
+        }
+    }
+    
+    // 配置缓存
+    tasks.withType<JavaCompile> {
+        options.apply {
+            isIncremental = true
+            isFork = true
+        }
+    }
+    
+    // 任务缓存
+    tasks.configureEach {
+        outputs.cacheIf { true }
+    }
+}
+
+// 非项目任务优化
+gradle.taskGraph.whenReady {
+    // 任务图就绪后的优化
+}
+
+gradle.projectsLoaded {
+    // 项目加载完成后的配置
+}
