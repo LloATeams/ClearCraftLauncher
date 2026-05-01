@@ -1,7 +1,7 @@
 # HMCL (Hello Minecraft! Launcher)
 
 ## 项目概述
-HMCL 是一个跨平台的 Minecraft 启动器，支持多版本管理、游戏配置、Mod 管理等功能。
+HMCL 是一个跨平台的 Minecraft 启动器，支持多版本管理、游戏配置、Mod 管理、资源包处理等功能。
 
 ## 技术栈
 - **语言**：Java 17+
@@ -19,24 +19,26 @@ HMCL 是一个跨平台的 Minecraft 启动器，支持多版本管理、游戏�
 ├── gradle/
 │   ├── libs.versions.toml    # 版本目录（依赖版本管理）
 │   ├── publishing.gradle.kts # Maven 发布配置
-│   └── init.gradle           # Gradle 初始化脚本
+│   └── init.gradle.kts       # Gradle 初始化脚本
 ├── scripts/
-│   └── build.sh              # 优化构建脚本
+│   ├── build.sh              # 优化构建脚本
+│   └── profile.sh            # 性能分析脚本
 ├── CCL/                      # 公共库模块
 │   ├── build.gradle.kts
 │   └── src/main/java/org/jackhuang/ccl/
 │       ├── util/             # 工具类
 │       ├── io/               # IO 操作
-│       ├── net/              # 网络相关
-│       ├── crypto/           # 加密工具
-│       └── log/              # 日志框架
+│       ├── log/              # 日志框架
+│       └── diagnose/         # 诊断工具
 ├── HMCLCore/                 # 核心模块
 │   ├── build.gradle.kts
 │   └── src/main/java/org/jackhuang/hmcl/
 │       ├── auth/             # 认证系统
+│       ├── config/           # 配置管理
 │       ├── download/         # 下载服务
 │       ├── game/             # 游戏配置
 │       ├── mod/              # Mod 管理
+│       ├── resource/         # 资源处理
 │       └── util/             # 工具类
 ├── HMCLBoot/                 # 启动器模块
 │   ├── build.gradle.kts
@@ -46,10 +48,6 @@ HMCL 是一个跨平台的 Minecraft 启动器，支持多版本管理、游戏�
 │       └── LauncherState.java # 状态管理
 └── minecraft/libraries/
     └── HMCLTransformerDiscoveryService/  # Minecraft 库发现服务
-        ├── build.gradle.kts
-        └── src/main/java/org/jackhuang/hmcl/discovery/
-            ├── NativeLibraryDiscoveryService.java
-            └── VersionDiscoveryService.java
 ```
 
 ## 关键入口 / 核心模块
@@ -58,13 +56,15 @@ HMCL 是一个跨平台的 Minecraft 启动器，支持多版本管理、游戏�
 - **运行检查**：`./gradlew check`
 - **优化构建**：`./scripts/build.sh build`
 - **完整构建**：`./scripts/build.sh full`
+- **性能分析**：`./scripts/profile.sh`
 
 ## 构建优化特性
 - **并行构建**：Gradle 并行执行任务
 - **增量编译**：Java 增量编译优化
 - **构建缓存**：启用 Gradle 缓存
 - **版本目录**：集中管理依赖版本（libs.versions.toml）
-- **优化脚本**：提供快速构建脚本
+- **优化脚本**：提供快速构建和性能分析脚本
+- **守护进程**：Gradle 守护进程优化
 
 ## 模块依赖关系
 ```
@@ -74,6 +74,27 @@ HMCLBoot
 HMCLTransformerDiscoveryService
     └── CCL
 ```
+
+## 核心功能模块
+
+### CCL 公共库
+- **util**: Result, StringUtils, Optional
+- **io**: FileUtils
+- **log**: ILogger, LoggerFactory, SimpleLoggerAdapter
+- **diagnose**: Diagnostics, BugReporter
+
+### HMCLCore 核心模块
+- **auth**: Account, Authenticator, OfflineAuthenticator, AuthResult
+- **config**: ConfigManager, AccountStore
+- **download**: Downloader, DownloadCacheManager, MirrorManager
+- **game**: GameConfiguration, GameVersion, VersionParser, VersionManager
+- **mod**: ModInfo
+- **resource**: IntegrityChecker, ResourcePackProcessor
+
+### HMCLBoot 启动器
+- **Launcher**: 游戏启动核心
+- **HMCLBootstrap**: 启动入口
+- **LauncherState**: 状态管理
 
 ## 运行与预览
 - **运行环境**：Java 17+
